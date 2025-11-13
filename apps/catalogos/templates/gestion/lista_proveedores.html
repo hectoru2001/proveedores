@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Proveedores - Sistema de Gestión{% endblock %}
+{% block page_title %}Gestión de Proveedores{% endblock %}
+
+{% block top_actions %}
+<div class="d-flex gap-2">
+    <button class="btn btn-success btn-sm" onclick="abrirModalCrear()">
+        <i class="bi bi-plus-circle"></i> Nuevo Proveedor
+    </button>
+    <button class="btn btn-outline-secondary btn-sm" onclick="cargarProveedores()">
+        <i class="bi bi-arrow-clockwise"></i> Actualizar
+    </button>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="crud-container">
+    <!-- Filtros y Búsqueda -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <label for="searchInput" class="form-label">Buscar:</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Nombre, RFC, etc..." 
+                           onkeyup="filtrarTabla()">
+                </div>
+                <div class="col-md-3">
+                    <label for="tipoFilter" class="form-label">Tipo:</label>
+                    <select id="tipoFilter" class="form-select" onchange="filtrarTabla()">
+                        <option value="">Todos los tipos</option>
+                        <option value="FISICA">Persona Física</option>
+                        <option value="MORAL">Persona Moral</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="estadoFilter" class="form-label">Estado:</label>
+                    <select id="estadoFilter" class="form-select" onchange="filtrarTabla()">
+                        <option value="">Todos los estados</option>
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-outline-secondary w-100" onclick="limpiarFiltros()">
+                        <i class="bi bi-x-circle"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Proveedores -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Lista de Proveedores</h5>
+            <span class="badge bg-primary" id="contadorProveedores">0 proveedores</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive table-container">
+                <table class="custom-table" id="tabla-proveedores">
+                    <thead class="">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre/Razón Social</th>
+                            <th>Nombre Comercial</th>
+                            <th>RFC</th>
+                            <th>Tipo</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th>Fecha de Alta</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-body">
+                        <!-- Se llenará con JS -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Paginación -->
+            <nav aria-label="Paginación de proveedores">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <!-- Se genera dinámicamente -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div class="d-none" id="loadingSpinner">
+    <div class="d-flex justify-content-center align-items-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <span class="ms-2">Cargando proveedores...</span>
+    </div>
+</div>
+
+<script src="{% static 'js/lista_proveedores.js' %}"></script>
+{% endblock %}
+

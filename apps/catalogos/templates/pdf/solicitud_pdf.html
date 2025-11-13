@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Solicitud {{ solicitud.nombre_persona }}</title>
+<style>
+    body { font-family: Arial, sans-serif; font-size: 12px; margin: 30px; }
+    h2 { border-bottom: 1px solid #000; padding-bottom: 5px; }
+    h3 { margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th, td { border: 1px solid #000; padding: 5px; text-align: left; }
+</style>
+</head>
+<body>
+
+<h2>Solicitud de Alta: {{ solicitud.nombre_persona }}</h2>
+
+<h3>Datos Generales</h3>
+<table>
+<tr><th>Nombre Comercial</th><td>{{ solicitud.nombre_comercial }}</td></tr>
+<tr><th>Tipo Solicitud</th><td>{{ solicitud.get_tipo_solicitud_display }}</td></tr>
+<tr><th>Tipo Empresa</th><td>{{ solicitud.get_tipo_empresa_display }}</td></tr>
+<tr><th>RFC Contribuyente</th><td>{{ solicitud.rfc_contribuyente }}</td></tr>
+<tr><th>Tipo Contribuyente</th><td>{{ solicitud.get_tipo_contribuyente_display }}</td></tr>
+<tr><th>Fecha Solicitud</th><td>{{ solicitud.fecha_solicitud|date:"d/m/Y H:i" }}</td></tr>
+</table>
+
+<h3>Domicilio Fiscal</h3>
+<table>
+<tr><th>Calle</th><td>{{ solicitud.calle_fiscal }} {{ solicitud.num_ext_fiscal }} {% if solicitud.num_int_fiscal %}Int {{ solicitud.num_int_fiscal }}{% endif %}</td></tr>
+<tr><th>Colonia</th><td>{{ solicitud.colonia_fiscal }}</td></tr>
+<tr><th>CP</th><td>{{ solicitud.codigo_postal_fiscal }}</td></tr>
+<tr><th>Municipio</th><td>{{ solicitud.municipio_fiscal }}</td></tr>
+<tr><th>Entidad</th><td>{{ solicitud.entidad_federativa_fiscal }}</td></tr>
+<tr><th>Teléfono</th><td>{{ solicitud.telefono_fiscal }}</td></tr>
+</table>
+
+<h3>Domicilio de Notificación</h3>
+<table>
+<tr><th>Calle</th><td>{{ solicitud.calle_notifi }} {{ solicitud.num_ext_notifi }} {% if solicitud.num_int_notifi %}Int {{ solicitud.num_int_notifi }}{% endif %}</td></tr>
+<tr><th>Colonia</th><td>{{ solicitud.colonia_notifi }}</td></tr>
+<tr><th>CP</th><td>{{ solicitud.codigo_postal_notifi }}</td></tr>
+<tr><th>Municipio</th><td>{{ solicitud.municipio_notifi }}</td></tr>
+<tr><th>Entidad</th><td>{{ solicitud.entidad_federativa_notifi }}</td></tr>
+<tr><th>Teléfono</th><td>{{ solicitud.telefono_notifi }}</td></tr>
+</table>
+
+<h3>Contacto</h3>
+<table>
+<tr><th>Correo</th><td>{{ solicitud.direccion_correo }}</td></tr>
+<tr><th>Página Web</th><td>{{ solicitud.pagina_web }}</td></tr>
+</table>
+
+<h3>Datos Bancarios</h3>
+<table>
+<tr><th>Banco</th><td>{{ solicitud.nombre_banco }}</td></tr>
+<tr><th>Cuenta</th><td>{{ solicitud.numero_cuenta }}</td></tr>
+<tr><th>CLABE</th><td>{{ solicitud.clabe_interbancaria }}</td></tr>
+<tr><th>Últimos 4 dígitos</th><td>{{ solicitud.cuatro_digitos_banco }}</td></tr>
+<tr><th>Referencia</th><td>{{ solicitud.referencia_bancaria }}</td></tr>
+</table>
+
+<h3>Actividades</h3>
+<table>
+<tr><th>Actividades Principales</th><td>{{ solicitud.actividades_principales }}</td></tr>
+<tr><th>Giro del Proveedor</th><td>{{ solicitud.get_giro_del_proveedor_display }}</td></tr>
+<tr><th>Subcontrata</th><td>{% if solicitud.subcontrata %}Sí{% else %}No{% endif %}</td></tr>
+<tr><th>Otro</th><td>{{ solicitud.campo_otro }}</td></tr>
+</table>
+
+<h3>Representante Legal</h3>
+<table>
+<tr><th>Nombre</th><td>{{ solicitud.nombre_representante }} {{ solicitud.apellido_paterno_representante }} {{ solicitud.apellido_materno_representante }}</td></tr>
+<tr><th>RFC</th><td>{{ solicitud.rfc_representante }}</td></tr>
+<tr><th>Teléfono</th><td>{{ solicitud.telefono_representante }}</td></tr>
+<tr><th>Correo</th><td>{{ solicitud.correo_representante }}</td></tr>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<div class="card shadow-sm rounded-4 border-0">
+  <div class="card-body p-4">
+
+    <!-- Encabezado con título principal -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold mb-0">
+        <i class="fa-solid fa-file-lines me-2"></i>Detalles de la Solicitud
+      </h4>
+      <div>
+        <span class="text-muted small">
+          <i class="fa-solid fa-clock me-1"></i>
+          Última actualización: {{ solicitud.fecha_actualizacion|date:"d/m/Y H:i"|default:"No disponible" }}
+        </span>
+      </div>
+      <span class="badge bg-secondary fs-6">ID: {{ solicitud.id|default:"N/A" }}</span>
+    </div>
+
+    <!-- ==================== Generales ==================== -->
+    <section id="generales" class="mb-4">
+      <div class="d-flex align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="fa-solid fa-user me-2"></i>Datos Generales</h5>
+        <span class="badge bg-light text-dark ms-2">{{ solicitud.get_tipo_solicitud_display }}</span>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Nombre Persona:</span>
+            <span class="ms-2">{{ solicitud.nombre_persona|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Nombre Comercial:</span>
+            <span class="ms-2">{{ solicitud.nombre_comercial|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Tipo de Empresa:</span>
+            <span class="ms-2">{{ solicitud.get_tipo_empresa_display|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Nombre Cámara:</span>
+            <span class="ms-2">{{ solicitud.nombre_camara|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Número Cámara:</span>
+            <span class="ms-2">{{ solicitud.numero_camara|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">RFC Contribuyente:</span>
+            <span class="ms-2 font-monospace">{{ solicitud.rfc_contribuyente|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Tipo de Contribuyente:</span>
+            <span class="ms-2">{{ solicitud.get_tipo_contribuyente_display|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Licencia Municipal:</span>
+            <span class="ms-2">{{ solicitud.numero_licencia_municipal|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Inicio Operaciones:</span>
+            <span class="ms-2">{{ solicitud.fecha_inicio_operaciones|date:"d/m/Y"|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Fecha de Solicitud:</span>
+            <span class="ms-2">{{ solicitud.fecha_solicitud|date:"d/m/Y H:i"|default:"No especificado" }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Domicilio Fiscal ==================== -->
+    <section id="fiscal" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-building me-2"></i>Domicilio Fiscal</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Calle:</span>
+            <span class="ms-2">{{ solicitud.calle_fiscal|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">No. Ext:</span>
+            <span class="ms-2">{{ solicitud.num_ext_fiscal|default:"No especificado" }}</span>
+          </div>
+          {% if solicitud.num_int_fiscal %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">No. Int:</span>
+            <span class="ms-2">{{ solicitud.num_int_fiscal }}</span>
+          </div>
+          {% endif %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Colonia:</span>
+            <span class="ms-2">{{ solicitud.colonia_fiscal|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Código Postal:</span>
+            <span class="ms-2">{{ solicitud.codigo_postal_fiscal|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Municipio:</span>
+            <span class="ms-2">{{ solicitud.municipio_fiscal|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Entidad Federativa:</span>
+            <span class="ms-2">{{ solicitud.entidad_federativa_fiscal|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Teléfono:</span>
+            <span class="ms-2">{{ solicitud.telefono_fiscal|default:"No especificado" }}</span>
+          </div>
+          {% if solicitud.fax_fiscal %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Fax:</span>
+            <span class="ms-2">{{ solicitud.fax_fiscal }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Domicilio de Notificación ==================== -->
+    <section id="notificacion" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-envelope me-2"></i>Domicilio de Notificación</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Calle:</span>
+            <span class="ms-2">{{ solicitud.calle_notifi|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">No. Ext:</span>
+            <span class="ms-2">{{ solicitud.num_ext_notifi|default:"No especificado" }}</span>
+          </div>
+          {% if solicitud.num_int_notifi %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">No. Int:</span>
+            <span class="ms-2">{{ solicitud.num_int_notifi }}</span>
+          </div>
+          {% endif %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Colonia:</span>
+            <span class="ms-2">{{ solicitud.colonia_notifi|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Código Postal:</span>
+            <span class="ms-2">{{ solicitud.codigo_postal_notifi|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Municipio:</span>
+            <span class="ms-2">{{ solicitud.municipio_notifi|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Entidad Federativa:</span>
+            <span class="ms-2">{{ solicitud.entidad_federativa_notifi|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Teléfono:</span>
+            <span class="ms-2">{{ solicitud.telefono_notifi|default:"No especificado" }}</span>
+          </div>
+          {% if solicitud.fax_notifi %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Fax:</span>
+            <span class="ms-2">{{ solicitud.fax_notifi }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Contacto y Web ==================== -->
+    <section id="contacto" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-at me-2"></i>Contacto</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Correo:</span>
+            <span class="ms-2">
+              {% if solicitud.direccion_correo %}
+                <i class="fa-solid fa-envelope me-1"></i>{{ solicitud.direccion_correo }}
+              {% else %}
+                No especificado
+              {% endif %}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          {% if solicitud.pagina_web %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Web:</span>
+            <span class="ms-2">
+              <i class="fa-solid fa-globe me-1"></i>{{ solicitud.pagina_web }}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Datos Bancarios ==================== -->
+    <section id="bancarios" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-university me-2"></i>Datos Bancarios</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Banco:</span>
+            <span class="ms-2">{{ solicitud.nombre_banco|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Número de Cuenta:</span>
+            <span class="ms-2 font-monospace">{{ solicitud.numero_cuenta|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">CLABE:</span>
+            <span class="ms-2 font-monospace">{{ solicitud.clabe_interbancaria|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Últimos 4 dígitos:</span>
+            <span class="ms-2 font-monospace">{{ solicitud.cuatro_digitos_banco|default:"No especificado" }}</span>
+          </div>
+          {% if solicitud.referencia_bancaria %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Referencia:</span>
+            <span class="ms-2">{{ solicitud.referencia_bancaria }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Actividades ==================== -->
+    <section id="actividades" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-briefcase me-2"></i>Actividades</h5>
+      <div class="row">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Actividades Principales:</span>
+            <span class="ms-2">{{ solicitud.actividades_principales|default:"No especificado" }}</span>
+          </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Giro del Proveedor:</span>
+            <span class="ms-2">{{ solicitud.get_giro_del_proveedor_display|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          {% if solicitud.campo_otro %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Otro:</span>
+            <span class="ms-2">{{ solicitud.campo_otro }}</span>
+          </div>
+          {% endif %}
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Subcontrata:</span>
+            <span class="ms-2">
+              {% if solicitud.subcontrata %}
+                <span class="badge bg-success">Sí</span>
+              {% else %}
+                <span class="badge bg-secondary">No</span>
+              {% endif %}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Representante Legal ==================== -->
+    <section id="representante" class="mb-4">
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-tie me-2"></i>Representante Legal</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Nombre:</span>
+            <span class="ms-2">
+              {{ solicitud.nombre_representante }} {{ solicitud.apellido_paterno_representante }} 
+              {% if solicitud.apellido_materno_representante %}{{ solicitud.apellido_materno_representante }}{% endif %}
+            </span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">RFC:</span>
+            <span class="ms-2 font-monospace">{{ solicitud.rfc_representante|default:"No especificado" }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Teléfono:</span>
+            <span class="ms-2">{{ solicitud.telefono_representante|default:"No especificado" }}</span>
+          </div>
+          <div class="info-item mb-2">
+            <span class="fw-semibold text-muted">Correo:</span>
+            <span class="ms-2">
+              {% if solicitud.correo_representante %}
+                <i class="fa-solid fa-envelope me-1"></i>{{ solicitud.correo_representante }}
+              {% else %}
+                No especificado
+              {% endif %}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Archivos Adjuntos ==================== -->
+     <div class="mt-3">
+        <h5 class="fw-bold mb-3"><i class="fa-solid fa-file"></i> Archivos Adjuntos</h5>
+
+        {% if archivos %}
+        <ul class="list-group mb-3">
+            {% for archivo in archivos %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                <i class="fa-solid fa-file-lines me-2"></i>
+                    {{ archivo.formato_nombre }}
+                <small class="text-muted">({{ archivo.fecha_subida|date:"d/m/Y H:i" }})</small>
+                </div>
+                <a href="{{ archivo.archivo.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                <i class="fa-solid fa-eye"></i> Ver
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No hay archivos adjuntos.</p>
+        {% endif %}
+     </div>
+
+
+
+  </div>
+</div>

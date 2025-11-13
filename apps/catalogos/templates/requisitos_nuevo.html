@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block page_title %} Registro de Proveedor y Contratista {% endblock %}
+
+{% block content %}
+
+<div class="row mb-5">
+    <!-- Proveedor -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-lg hover-card">
+            <div class="card-header bg-primary-prin text-center py-4">
+                <i class="bi bi-truck display-5 mb-3"></i>
+                <h3 class="h3 mb-0">Proveedor</h3>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+                <p class="text-muted mb-4">
+                    Para quienes venden bienes o prestan servicios al municipio.
+                </p>
+
+                <div class="mt-auto d-flex justify-content-between gap-3">
+                    <a class="btn btn-primary flex-fill py-3 fw-bold" href="{% url 'ir_formulario' 'FISICA' %}">
+                        Persona Física
+                    </a>
+
+                    <a class="btn btn-outline-primary flex-fill py-3 fw-bold" href="{% url 'ir_formulario' 'MORAL' %}">
+                        Persona Moral
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contratista -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-lg hover-card">
+            <div class="card-header bg-primary-prin text-center py-4">
+                <i class="bi bi-building display-5 mb-3"></i>
+                <h3 class="h3 mb-0">Contratista</h3>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+                <p class="text-muted mb-4">
+                    Para quienes realizan obra pública, mantenimiento o trabajos especializados.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Requisitos Proveedor -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-lg h-100">
+            <div class="card-body p-4">
+                <h1 class="subtitle-primary mb-3">Requisitos para Proveedor</h1>
+
+                <div class="accordion" id="reqProveedor">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#pGeneral">
+                                Requisitos Generales
+                            </button>
+                        </h2>
+                        <div id="pGeneral" class="accordion-collapse collapse show">
+                            <div class="accordion-body">
+                                <ul class="list-group list-group">
+                                    <li class="list-group-item">Estado de cuenta bancario (solo encabezado).</li>
+                                    <li class="list-group-item">Constancia de situación fiscal (vigente).</li>
+                                    <li class="list-group-item">Opinión positiva de cumplimiento fiscal (vigente).</li>
+                                    <li class="list-group-item">Comprobante de domicilio fiscal.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#pLegal">
+                                Documentación Legal
+                            </button>
+                        </h2>
+                        <div id="pLegal" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <ul class="list-group list-group">
+                                    <li class="list-group-item">Acta constitutiva (para persona moral).</li>
+                                    <li class="list-group-item">Poder legal + identificación del representante.</li>
+                                    <li class="list-group-item">SIEM vigente.</li>
+                                    <li class="list-group-item">Licencia de funcionamiento municipal.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Requisitos Contratista -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-lg h-100">
+            <div class="card-body p-4">
+                <h1 class="subtitle-primary mb-3">Requisitos para Contratista</h1>
+
+                <div class="accordion" id="reqContratista">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#cGeneral">
+                                Requisitos Generales
+                            </button>
+                        </h2>
+                        <div id="cGeneral" class="accordion-collapse collapse show">
+                            <div class="accordion-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Padrón vigente del Estado.</li>
+                                    <li class="list-group-item">Constancia de situación fiscal vigente.</li>
+                                    <li class="list-group-item">Opinión positiva fiscal vigente.</li>
+                                    <li class="list-group-item">Comprobante de domicilio fiscal y fotografía exterior.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

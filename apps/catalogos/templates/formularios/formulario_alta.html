@@ -1,0 +1,1179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+      
+      <div class="header-section mb-5 text-center">
+        <div class="d-flex justify-content-center align-items-center mb-3">
+          <div class="header-icon-wrapper me-3">
+            <i class="fas fa-user-tie fa-2x" style="color: #7a1c3f;"></i>
+          </div>
+          <h1 class="mb-0" style="color: #7a1c3f; font-weight: 700;">Solicitud de alta de proveedor</h1>
+        </div>
+        <p class="text-muted lead">Complete todos los campos requeridos para registrar su solicitud</p>
+        
+      </div>
+
+      <button type="button" id="llenarAuto" class="btn btn-warning mb-3">Llenar formulario</button>
+
+      <form method="POST" action="{% url 'guardar_formulario' %}" enctype="multipart/form-data" class="needs-validation" id="solicitudForm1">
+        {% csrf_token %}
+        
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-general">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-user-circle me-2"></i> Datos generales
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.tipo_solicitud.id_for_label }}" class="form-label fw-bold required-field">Tipo de solicitud</label>
+                  {{ formulario.tipo_solicitud }}
+                  {% if formulario.tipo_solicitud.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.tipo_solicitud.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  <div class="form-text">Seleccione el tipo de solicitud que corresponde</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.tipo_empresa.id_for_label }}" class="form-label fw-bold required-field">Tipo de empresa</label>
+                  {{ formulario.tipo_empresa }}
+                  {% if formulario.tipo_empresa.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.tipo_empresa.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label for="{{ formulario.nombre_persona.id_for_label }}" class="form-label fw-bold required-field">Nombre de la persona</label>
+                  {{ formulario.nombre_persona }}
+                  {% if formulario.nombre_persona.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.nombre_persona.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label for="{{ formulario.nombre_comercial.id_for_label }}" class="form-label fw-bold required-field">Nombre comercial</label>
+                  {{ formulario.nombre_comercial }}
+                  {% if formulario.nombre_comercial.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.nombre_comercial.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.fecha_inicio_operaciones.id_for_label }}" class="form-label fw-bold required-field">Fecha de inicio de operaciones</label>
+                  <div class="input-group">
+                    {{ formulario.fecha_inicio_operaciones }}
+                    <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                  </div>
+                  {% if formulario.fecha_inicio_operaciones.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.fecha_inicio_operaciones.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label for="{{ formulario.nombre_camara.id_for_label }}" class="form-label fw-bold required-field">Nombre de cámara</label>
+                  {{ formulario.nombre_camara }}
+                  {% if formulario.nombre_camara.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.nombre_camara.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.numero_camara.id_for_label }}" class="form-label fw-bold required-field">Número de cámara</label>
+                  {{ formulario.numero_camara }}
+                  {% if formulario.numero_camara.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.numero_camara.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.tipo_contribuyente.id_for_label }}" class="form-label fw-bold required-field">Tipo de contribuyente</label>
+                  {{ formulario.tipo_contribuyente }}
+                  {% if formulario.tipo_contribuyente.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.tipo_contribuyente.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.rfc_contribuyente.id_for_label }}" class="form-label fw-bold required-field">RFC del contribuyente</label>
+                  {{ formulario.rfc_contribuyente }}
+                  {% if formulario.rfc_contribuyente.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.rfc_contribuyente.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.numero_licencia_municipal.id_for_label }}" class="form-label fw-bold required-field">Número de licencia municipal</label>
+                  {{ formulario.numero_licencia_municipal }}
+                  {% if formulario.numero_licencia_municipal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.numero_licencia_municipal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== DOMICILIO FISCAL ========== -->
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-fiscal">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-map-marker-alt me-2"></i> Domicilio fiscal
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.calle_fiscal.id_for_label }}" class="form-label fw-bold required-field">Calle</label>
+                  {{ formulario.calle_fiscal }}
+                  {% if formulario.calle_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.calle_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.num_ext_fiscal.id_for_label }}" class="form-label fw-bold required-field">Número exterior</label>
+                  {{ formulario.num_ext_fiscal }}
+                  {% if formulario.num_ext_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.num_ext_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.num_int_fiscal.id_for_label }}" class="form-label fw-bold">Número interior</label>
+                  {{ formulario.num_int_fiscal }}
+                  {% if formulario.num_int_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.num_int_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.colonia_fiscal.id_for_label }}" class="form-label fw-bold required-field">Colonia</label>
+                  {{ formulario.colonia_fiscal }}
+                  {% if formulario.colonia_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.colonia_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.codigo_postal_fiscal.id_for_label }}" class="form-label fw-bold required-field">Código postal</label>
+                  {{ formulario.codigo_postal_fiscal }}
+                  {% if formulario.codigo_postal_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.codigo_postal_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.municipio_fiscal.id_for_label }}" class="form-label fw-bold required-field">Municipio</label>
+                  {{ formulario.municipio_fiscal }}
+                  {% if formulario.municipio_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.municipio_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.entidad_federativa_fiscal.id_for_label }}" class="form-label fw-bold required-field">Entidad federativa</label>
+                  {{ formulario.entidad_federativa_fiscal }}
+                  {% if formulario.entidad_federativa_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.entidad_federativa_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.telefono_fiscal.id_for_label }}" class="form-label fw-bold required-field">Teléfono</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    {{ formulario.telefono_fiscal }}
+                  </div>
+                  {% if formulario.telefono_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.telefono_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.fax_fiscal.id_for_label }}" class="form-label fw-bold">Fax</label>
+                  {{ formulario.fax_fiscal }}
+                  {% if formulario.fax_fiscal.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.fax_fiscal.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-notification">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-envelope me-2"></i> Domicilio de notificación
+            </h5>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="igualFiscal">
+              <label class="form-check-label text-light">Igual al fiscal</label>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.calle_notifi.id_for_label }}" class="form-label fw-bold required-field">Calle</label>
+                  {{ formulario.calle_notifi }}
+                  {% if formulario.calle_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.calle_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.num_ext_notifi.id_for_label }}" class="form-label fw-bold required-field">Número exterior</label>
+                  {{ formulario.num_ext_notifi }}
+                  {% if formulario.num_ext_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.num_ext_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.num_int_notifi.id_for_label }}" class="form-label fw-bold">Número interior</label>
+                  {{ formulario.num_int_notifi }}
+                  {% if formulario.num_int_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.num_int_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.colonia_notifi.id_for_label }}" class="form-label fw-bold required-field">Colonia</label>
+                  {{ formulario.colonia_notifi }}
+                  {% if formulario.colonia_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.colonia_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.codigo_postal_notifi.id_for_label }}" class="form-label fw-bold required-field">Código postal</label>
+                  {{ formulario.codigo_postal_notifi }}
+                  {% if formulario.codigo_postal_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.codigo_postal_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.municipio_notifi.id_for_label }}" class="form-label fw-bold required-field">Municipio</label>
+                  {{ formulario.municipio_notifi }}
+                  {% if formulario.municipio_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.municipio_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.entidad_federativa_notifi.id_for_label }}" class="form-label fw-bold required-field">Entidad federativa</label>
+                  {{ formulario.entidad_federativa_notifi }}
+                  {% if formulario.entidad_federativa_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.entidad_federativa_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.telefono_notifi.id_for_label }}" class="form-label fw-bold required-field">Teléfono</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    {{ formulario.telefono_notifi }}
+                  </div>
+                  {% if formulario.telefono_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.telefono_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.fax_notifi.id_for_label }}" class="form-label fw-bold">Fax</label>
+                  {{ formulario.fax_notifi }}
+                  {% if formulario.fax_notifi.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.fax_notifi.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-contact">
+          <div class="card-header py-3" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-globe me-2"></i> Contacto y web
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.direccion_correo.id_for_label }}" class="form-label fw-bold required-field">Correo electrónico</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    {{ formulario.direccion_correo }}
+                  </div>
+                  {% if formulario.direccion_correo.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.direccion_correo.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.pagina_web.id_for_label }}" class="form-label fw-bold">Página web</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-link"></i></span>
+                    {{ formulario.pagina_web }}
+                  </div>
+                  {% if formulario.pagina_web.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.pagina_web.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-bank">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-university me-2"></i> Datos bancarios
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.nombre_banco.id_for_label }}" class="form-label fw-bold required-field">Nombre del banco</label>
+                  {{ formulario.nombre_banco }}
+                  {% if formulario.nombre_banco.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.nombre_banco.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.numero_cuenta.id_for_label }}" class="form-label fw-bold required-field">Número de cuenta</label>
+                  {{ formulario.numero_cuenta }}
+                  {% if formulario.numero_cuenta.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.numero_cuenta.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.clabe_interbancaria.id_for_label }}" class="form-label fw-bold required-field">CLABE interbancaria</label>
+                  {{ formulario.clabe_interbancaria }}
+                  {% if formulario.clabe_interbancaria.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.clabe_interbancaria.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label for="{{ formulario.cuatro_digitos_banco.id_for_label }}" class="form-label fw-bold required-field">Últimos 4 dígitos del banco</label>
+                  {{ formulario.cuatro_digitos_banco }}
+                  {% if formulario.cuatro_digitos_banco.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.cuatro_digitos_banco.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-9">
+                <div class="form-group">
+                  <label for="{{ formulario.referencia_bancaria.id_for_label }}" class="form-label fw-bold">Referencia bancaria</label>
+                  {{ formulario.referencia_bancaria }}
+                  {% if formulario.referencia_bancaria.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.referencia_bancaria.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-activity">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-briefcase me-2"></i> Actividad y giro
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="{{ formulario.actividades_principales.id_for_label }}" class="form-label fw-bold required-field">Actividades principales</label>
+                  {{ formulario.actividades_principales }}
+                  {% if formulario.actividades_principales.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.actividades_principales.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.giro_del_proveedor.id_for_label }}" class="form-label fw-bold required-field">Giro del proveedor</label>
+                  {{ formulario.giro_del_proveedor }}
+                  {% if formulario.giro_del_proveedor.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.giro_del_proveedor.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.campo_otro.id_for_label }}" class="form-label fw-bold">Otro giro</label>
+                  {{ formulario.campo_otro }}
+                  {% if formulario.campo_otro.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.campo_otro.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.subcontrata.id_for_label }}" class="form-label fw-bold">¿Subcontrata?</label>
+                  <div class="mt-2">
+                    {{ formulario.subcontrata }}
+                  </div>
+                  {% if formulario.subcontrata.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.subcontrata.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-representative">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+               style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 class="mb-0 d-flex align-items-center">
+              <i class="fas fa-id-card me-2"></i> Representante legal
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.apellido_paterno_representante.id_for_label }}" class="form-label fw-bold required-field">Apellido paterno</label>
+                  {{ formulario.apellido_paterno_representante }}
+                  {% if formulario.apellido_paterno_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.apellido_paterno_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.apellido_materno_representante.id_for_label }}" class="form-label fw-bold">Apellido materno</label>
+                  {{ formulario.apellido_materno_representante }}
+                  {% if formulario.apellido_materno_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.apellido_materno_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="{{ formulario.nombre_representante.id_for_label }}" class="form-label fw-bold required-field">Nombre(s)</label>
+                  {{ formulario.nombre_representante }}
+                  {% if formulario.nombre_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.nombre_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.rfc_representante.id_for_label }}" class="form-label fw-bold required-field">RFC</label>
+                  {{ formulario.rfc_representante }}
+                  {% if formulario.rfc_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.rfc_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.telefono_representante.id_for_label }}" class="form-label fw-bold required-field">Teléfono</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    {{ formulario.telefono_representante }}
+                  </div>
+                  {% if formulario.telefono_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.telefono_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="{{ formulario.correo_representante.id_for_label }}" class="form-label fw-bold required-field">Correo electrónico</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    {{ formulario.correo_representante }}
+                  </div>
+                  {% if formulario.correo_representante.errors %}
+                    <div class="invalid-feedback d-block">
+                      {% for error in formulario.correo_representante.errors %}
+                        {{ error }}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm border-0 form-section" id="section-documents">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+                style="background: linear-gradient(135deg, #7a1c3f 0%, #9d2a52 100%); color: white; border-radius: 10px 10px 0 0;">
+                <h5 class="mb-0 d-flex align-items-center">
+                    <i class="fas fa-file-alt me-2"></i> Formatos y documentos
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    
+                    <div class="col-12">
+                        <h6 class="fw-bold mb-3" style="color: #7a1c3f;">
+                            <i class="fas fa-upload me-2"></i>Adjuntar documentos
+                        </h6>
+                        {% if tipo == "FISICA" %}
+                          <div class="row g-3">
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold required-field">Croquis del domicilio fiscal <a class="text-end" href="{% static 'media/croquis_localizacion.docx' %}" download> Descargar </a></label>
+                                      <input type="file" class="form-control" accept=".pdf,.doc,.docx">
+                                      <div class="form-text">(Croquis que indique la ubicación precisa del domicilio fiscal)</div>
+                                  </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold required-field">Formato articulo 86 <a class="text-end" href="{% static 'media/articulo_86p_fisica.docx' %}" download> Descargar </a> </label>
+                                      <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                      <div class="form-text">(Escrito firmado en original por el representante legal, declarando bajo protesta de decir verdad no encontrarse en alguno de los supuestos del art. 86 de la Ley de Adquisiciones)</div>
+
+                                  </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold"> Formato domicilio para notificaciones <a class="text-end" href="{% static 'media/domicilio_notificaciones_f.docx' %}" download> Descargar </a> </label>
+                                      <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                  </div>
+                              </div>
+                        
+
+                              <div class="col-12">
+                                  <hr>
+                              </div>
+
+                              <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Estado de cuenta</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="estado_cuenta">
+                                    <div class="form-text">(Con nombre del banco, 4 dígitos de sucursal, CLABE interbancaria y número de cuenta)</div>
+                                    {% if formulario.estado_cuenta.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.estado_cuenta.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Constancia de situación fiscal (RFC)</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="constancia_rfc">
+                                    <div class="form-text">(Antigüedad no mayor de 30 días naturales al momento de realizar el trámite)</div>
+                                    {% if formulario.constancia_rfc.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.constancia_rfc.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Opinión positiva de cumplimiento de obligaciones fiscales</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="opinion_fiscal">
+                                    <div class="form-text">(Antigüedad no mayor de 30 días naturales al momento de realizar el trámite)</div>
+                                    {% if formulario.opinion_fiscal.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.opinion_fiscal.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Acta Constitutiva y modificaciones</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="acta_constitutiva">
+                                    <div class="form-text">(Copia simple, antigüedad mínima de constitución y de alta ante el SAT de seis meses - Art. 35, Fracc. I, inciso c, Fracc. III, inciso b, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.acta_constitutiva.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.acta_constitutiva.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Documentación del representante legal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="documentacion_representante">
+                                    <div class="form-text">(Copia simple del documento que acredita la personalidad y identificación oficial con fotografía por ambos lados - Art. 35, Fracc. I, inciso c, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.documentacion_representante.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.documentacion_representante.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Comprobante de domicilio fiscal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="comprobante_domicilio">
+                                    <div class="form-text">(Documento oficial que acredite el domicilio fiscal registrado)</div>
+                                    {% if formulario.comprobante_domicilio.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.comprobante_domicilio.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Registro SIEM</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="registro_siem">
+                                    <div class="form-text">(Registro y Actualización en el Sistema de Información Empresarial Mexicano - Art. 27 del Reglamento de la Ley de Adquisiciones)</div>
+                                    {% if formulario.registro_siem.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.registro_siem.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">Cédula profesional</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="cedula_profesional">
+                                    <div class="form-text">(Solo para prestación de servicios profesionales - personas físicas)</div>
+                                    {% if formulario.cedula_profesional.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.cedula_profesional.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Licencia de Funcionamiento Municipal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="licencia_municipal">
+                                    <div class="form-text">(Licencia vigente del municipio correspondiente)</div>
+                                    {% if formulario.licencia_municipal.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.licencia_municipal.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Registro IMSS</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="registro_imss">
+                                    <div class="form-text">(Registro ante el Instituto Mexicano del Seguro Social - Art. 35, Fracc. I, inciso d, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.registro_imss.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.registro_imss.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Foto del exterior del domicilio fiscal</label>
+                                    <input type="file" class="form-control" accept=".jpg,.jpeg,.png" name="foto_exterior">
+                                    <div class="form-text">(Fotografía reciente que muestre el exterior del domicilio fiscal)</div>
+                                    {% if formulario.foto_exterior.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.foto_exterior.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                        {% elif tipo == 'MORAL' %}
+
+                        <div class="row g-3">
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold required-field">Croquis de Localización <a class="text-end" href="{% static 'media/croquis_localizacion.docx' %}" download> Descargar </a></label>
+                                      <input type="file" class="form-control" accept=".pdf,.doc,.docx">
+                                      <div class="form-text">Formato PDF o Word, máximo 5MB</div>
+                                  </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold required-field">Formato Articulo 86 <a class="text-end" href="{% static 'media/articulo_86m_fisica.docx' %}" download> Descargar </a> </label>
+                                      <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                      <div class="form-text">INE, pasaporte o cédula profesional</div>
+                                  </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                      <label class="form-label fw-bold"> Formato Domicilio Para Notificaciones <a class="text-end" href="{% static 'media/domicilio_notificaciones_m.docx' %}" download> Descargar </a> </label>
+                                      <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                      <div class="form-text">No mayor a 3 meses</div>
+                                  </div>
+                              </div>
+
+                              <div class="col-12">
+                                  <hr>
+                              </div>
+
+                              <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Estado de cuenta</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="estado_cuenta">
+                                    <div class="form-text">(Con nombre del banco, 4 dígitos de sucursal, CLABE interbancaria y número de cuenta)</div>
+                                    {% if formulario.estado_cuenta.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.estado_cuenta.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                              </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Constancia de situación fiscal (RFC)</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="constancia_rfc">
+                                    <div class="form-text">(Antigüedad no mayor de 30 días naturales al momento de realizar el trámite)</div>
+                                    {% if formulario.constancia_rfc.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.constancia_rfc.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Opinión positiva de cumplimiento de obligaciones fiscales</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="opinion_fiscal">
+                                    <div class="form-text">(Antigüedad no mayor de 30 días naturales al momento de realizar el trámite)</div>
+                                    {% if formulario.opinion_fiscal.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.opinion_fiscal.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Acta Constitutiva y modificaciones</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="acta_constitutiva">
+                                    <div class="form-text">(Copia simple, antigüedad mínima de constitución y de alta ante el SAT de seis meses - Art. 35, Fracc. I, inciso c, Fracc. III, inciso b, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.acta_constitutiva.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.acta_constitutiva.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Documentación del representante legal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="documentacion_representante">
+                                    <div class="form-text">(Copia simple del documento que acredita la personalidad y identificación oficial con fotografía por ambos lados - Art. 35, Fracc. I, inciso c, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.documentacion_representante.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.documentacion_representante.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Comprobante de domicilio fiscal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="comprobante_domicilio">
+                                    <div class="form-text">(Documento oficial que acredite el domicilio fiscal registrado)</div>
+                                    {% if formulario.comprobante_domicilio.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.comprobante_domicilio.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Registro SIEM</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="registro_siem">
+                                    <div class="form-text">(Registro y Actualización en el Sistema de Información Empresarial Mexicano - Art. 27 del Reglamento de la Ley de Adquisiciones)</div>
+                                    {% if formulario.registro_siem.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.registro_siem.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Licencia de Funcionamiento Municipal</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="licencia_municipal">
+                                    <div class="form-text">(Licencia vigente del municipio correspondiente)</div>
+                                    {% if formulario.licencia_municipal.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.licencia_municipal.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Registro IMSS</label>
+                                    <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" name="registro_imss">
+                                    <div class="form-text">(Registro ante el Instituto Mexicano del Seguro Social - Art. 35, Fracc. I, inciso d, de la Ley de Adquisiciones)</div>
+                                    {% if formulario.registro_imss.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.registro_imss.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold required-field">Foto del exterior del domicilio fiscal</label>
+                                    <input type="file" class="form-control" accept=".jpg,.jpeg,.png" name="foto_exterior">
+                                    <div class="form-text">(Fotografía reciente que muestre el exterior del domicilio fiscal)</div>
+                                    {% if formulario.foto_exterior.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in formulario.foto_exterior.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                            
+                            
+
+                    </div>
+                    
+                </div>
+            </div>
+         </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5 mb-5">
+          
+          <button type="submit" class="btn btn-lg px-5" style="background-color: #7a1c3f; color: white; border-radius: 30px;">
+            <i class="fas fa-paper-plane me-2"></i> Enviar Solicitud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="{% static '/js/proveedor_alta.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block page_title %} Gestión de Solicitudes {% endblock %}
+
+{% block content %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <label for="searchInput" class="form-label">Buscar:</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Nombre, RFC, etc..." 
+                           onkeyup="filtrarTabla()">
+                </div>
+                <div class="col-md-3">
+                    <label for="tipoFilter" class="form-label">Tipo:</label>
+                    <select id="tipoFilter" class="form-select" onchange="filtrarTabla()">
+                        <option value="">Todos los tipos</option>
+                        <option value="FISICA">Persona Física</option>
+                        <option value="MORAL">Persona Moral</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="estadoFilter" class="form-label">Estado:</label>
+                    <select id="estadoFilter" class="form-select" onchange="filtrarTabla()">
+                        <option value="">Todos los estados</option>
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-outline-secondary w-100" onclick="limpiarFiltros()">
+                        <i class="bi bi-x-circle"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if solicitudes %}
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Lista de solicitudes</h5>
+            <span class="badge bg-primary" id="contadorProveedores">0 solicitudes</span>
+        </div>
+        <div class="card-body">
+
+        <div class="table-container">
+            <table class="custom-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre/Razón Social</th>
+                        <th>Nombre Comercial</th>
+                        <th>Fecha Solicitud</th>
+                        <th>Tipo Solicitud</th>
+                        <th>RFC</th>
+                        <th>Tipo</th>
+                        <th>Teléfono</th>
+                        <th>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for solicitud in solicitudes %}
+                    <tr>
+                        <td>{{ solicitud.id }}</td>
+                        <td>
+                            <div class="fw-semibold"> {{ solicitud.nombre_persona }} </div>
+                            <small class="text-muted">{{solicitud.direccion_correo}}</small>
+                        </td>
+                        <td>{{ solicitud.nombre_comercial }}</td>
+                        <td>{{ solicitud.fecha_solicitud }}</td>
+                        <td>{{ solicitud.tipo_solicitud }}</td>
+                        <td> <span class="badge bg-light text-dark font-monospace"> {{ solicitud.rfc_contribuyente }} </span></td>
+                        <td>
+                            {% if solicitud.tipo_contribuyente == "FISICA" %}
+                            <span class="badge bg-info">
+                                Persona Física
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning">
+                                Persona Moral
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>{{solicitud.telefono_fiscal}}</td>
+                        <td>
+                            {% if solicitud.estatus == 0 %}
+                            <span class="badge bg-secondary">
+                                Creada
+                            </span>
+                            {% elif solicitud.estatus == 1 %}
+                            <span class="badge bg-warning">
+                                Por Pagar
+                            </span>
+                            {% elif solicitud.estatus == 2 %}
+                            <span class="badge bg-success">
+                                Pagado
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button
+                                class="btn btn-sm btn-outline-primary ver-detalles"
+                                data-id="{{ solicitud.id }}"
+                                data-bs-toggle="modal"
+                                data-bs-target="#detalleModal"><i class="bi-list"></i>
+                            </button>
+                            <a href="{% url 'generar_pdf_solicitud' solicitud.id %}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>No hay solicitudes registradas.</p>
+        {% endif %}
+        </div>
+    </div>
+
+    <div class="modal fade" id="detalleModal" tabindex="-1" aria-labelledby="detalleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+        <div class="modal-header" style="background-color:#831f46;">
+            <h5 class="modal-title text-white" id="detalleModalLabel">Detalle de la Solicitud</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="detalleModalBody">
+            <div class="text-center text-muted">Cargando información...</div>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="{% static 'js/solicitudes.js' %}"></script>
+{% endblock %}
